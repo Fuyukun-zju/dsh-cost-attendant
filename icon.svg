@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+  <defs>
+    <linearGradient id="dtciCoin" x1="8" y1="6" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F5C451"/>
+      <stop offset="1" stop-color="#D99A22"/>
+    </linearGradient>
+  </defs>
+  <circle cx="18" cy="18" r="11" fill="url(#dtciCoin)"/>
+  <circle cx="18" cy="18" r="8.25" fill="none" stroke="#FFF4D6" stroke-opacity=".75" stroke-width="1.2"/>
+  <path d="M11.6 12.6 18 18.2l6.4-5.6M18 18.2v7.1M13.7 19.1h8.6M13.7 22.1h8.6" fill="none" stroke="#6B4306" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

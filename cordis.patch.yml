@@ -1,0 +1,4 @@
+# dsh-cost-attendant bundle layer
+- insert:
+    - id: cost-attendant
+      name: dsh-cost-attendant
