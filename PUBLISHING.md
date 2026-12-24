@@ -12,20 +12,12 @@ Cordis 条目 id / 设置命名空间：`cost-attendant`（避免与社区已有
    npm publish --access public
    ```
 
-2. 在 GitHub 网页新建一个空仓库（例如 `dsh-cost-attendant`），然后把本目录推上去：
-   本目录已初始化好 git 并生成了首个提交；填入你的 GitHub 用户名后执行：
-
-   ```powershell
-   git remote add origin https://github.com/<你的GitHub用户名>/dsh-cost-attendant.git
-   git push -u origin main
-   ```
-
-   可选：在 `package.json` 里补上 `repository` / `homepage` 字段后再提交一次，便于市场展示仓库链接。
+2. 仓库已就位：<https://github.com/Fuyukun-zju/dsh-cost-attendant>（`package.json` 的 `repository` / `homepage` / `bugs` 已填好，`origin` 已设置并推送 `main`）。
 
 3. 向 `awesome-dsh-plugin/awesome-dsh-plugin` 提 PR，在 README 的「Usage & Billing」分类下加一行：
 
    ```markdown
-   - [<你的GitHub用户名>/dsh-cost-attendant](https://github.com/<你的GitHub用户名>/dsh-cost-attendant) - 每轮回复下方显示估算花费（主会话 + 子智能体），展开可看 token 明细并内联选预设/改价，价格表持久化到 profile。
+   - [Fuyukun-zju/dsh-cost-attendant](https://github.com/Fuyukun-zju/dsh-cost-attendant) - 每轮回复下方显示估算花费（主会话 + 子智能体），展开可看 token 明细并内联选预设/改价，价格表持久化到 profile。
    ```
 
    合并后 dsh-market 与官方 Discover 索引会在约一天内自动收录。

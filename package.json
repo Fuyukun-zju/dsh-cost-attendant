@@ -3,6 +3,15 @@
   "version": "1.0.0",
   "description": "每轮花费：在已完成回复下方显示估算金额，展开可查看 token 明细并内联改价。",
   "license": "MIT",
+  "author": "Fuyukun-zju",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Fuyukun-zju/dsh-cost-attendant.git"
+  },
+  "homepage": "https://github.com/Fuyukun-zju/dsh-cost-attendant#readme",
+  "bugs": {
+    "url": "https://github.com/Fuyukun-zju/dsh-cost-attendant/issues"
+  },
   "type": "module",
   "main": "./lib/index.js",
   "icon": "./icon.svg",
