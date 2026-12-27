@@ -46,7 +46,8 @@ dsh plugin add dsh-cost-attendant
 
 ## 按来源统计与自定义单价（设置 → 花费统计）
 
-- 新增 `settings.section` 设置页「花费统计」：Host 侧通过 `sessionQuery` 只读扫描本机全部会话日志，按 API 来源（`provider`）与模型汇总四类 token（未缓存输入 / 缓存命中 / 缓存写入 / 输出）、样本数、会话数与估算花费；首次扫描在后台进行，设置页会显示进度并自动刷新，之后结果会缓存并可在价格变化时即时重算。
+- 新增 `settings.section` 设置页「花费统计」：Host 侧通过 `sessionQuery` 只读扫描本机全部会话日志，按 API 来源（`provider`）与模型汇总四类 token（未缓存输入 / 缓存命中 / 缓存写入 / 输出）、样本数、会话数与估算花费；首次扫描在后台进行，设置页会显示进度并自动刷新。
+- **缓存与增量刷新**：每个会话的折叠样本按持久化版本号（`sessionPersistence` 的 revision）缓存在内存并落盘到 `~/.dsh/cost-attendant/usage-cache.json`。之后**打开设置页直接显示缓存结果，不重新扫描**（DSH 重启后也直接读盘缓存）；点「刷新统计」才会校验各会话 revision，只重新读取新增、变化或仍在本进程活跃（live）的会话，未变化的历史会话跳过；改价或保存价格只重算已有样本，不重读会话日志。首次安装/无缓存时会先全量扫描一次。
 - **价格规则**：价格表中 `provider: ''` 的条目是官方默认价，对所有来源生效；每个来源默认套用官方默认价。需要时可在设置页为某个来源的某个模型设置自定义单价（写入 `provider: '<来源>'` 的条目），其他来源和官方默认价不受影响；也可以随时点「恢复官方价」或选择「跟随官方默认价」并保存，删除该来源的自定义条目。
 - **DeepSeek Flash 全版本同价**：`deepseek-flash`、`deepseek-v4.1-flash-1214`、`deepseek-v4.1-flash-1017`、`deepseek-v4.1-flash-free`、`deepseek-v4-flash-0731` 以及后续 `deepseek-v?-flash-*` 版本自动回退到同一份 DeepSeek Flash 官方价（输入 1 / 缓存命中 0.02 / 输出 4 元每百万 tokens）并共用高峰规则（工作日 09:00–12:00、14:00–18:00 时输入/缓存/输出均 ×2，其余时段按低谷价 ×1）；按回合结束时刻（UTC+8）判定高峰。`deepseek-v4-pro` 等 Pro 型号不在此列，需单独配置单价。
 - **历史内部代理来源归并**：`native-video`（原本地视频理解代理，配置为 `http://127.0.0.1:8799` 转发到 `https://tokenrhythm.studio`，使用 `JIYUANLVDONG_API_KEY`）和 `modlens-jiyuanlvdong`（其响应里 `provider` 即 `jiyuanlvdong`）在统计与每轮花费中均按 `jiyuanlvdong`（基元律动）归并计费，并使用基元律动名下的自定义单价。
