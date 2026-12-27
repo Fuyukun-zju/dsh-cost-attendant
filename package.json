@@ -1,6 +1,6 @@
 {
   "name": "dsh-cost-attendant",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "每轮花费与来源统计：回复下方显示估算金额，展开可查看 token 明细并内联改价；设置页按 API 来源与模型汇总全部会话用量，支持按来源自定义单价。",
   "license": "MIT",
   "author": "Fuyukun-zju",
