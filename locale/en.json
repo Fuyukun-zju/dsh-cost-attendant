@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Per-turn cost (inline pricing)",
-    "description": "Shows an estimated per-turn cost line under each completed assistant reply, with an expandable breakdown of the model, billing time, four token buckets, unit prices, and amounts. Prices can be changed inline with presets or custom values and are persisted to the profile configuration. Uses only the conversation.chat.turnTail slot; it never injects anything below the composer, never calls a model, makes no network requests, and consumes no extra tokens. Amounts are estimates, not bills."
+    "title": "Per-turn cost and per-source usage",
+    "description": "Shows an estimated per-turn cost line under each completed assistant reply, with an expandable breakdown of the model, billing time, four token buckets, unit prices, and amounts. Prices can be changed inline with presets or custom values and are persisted to the profile configuration. A settings page summarizes token usage and estimated cost per API source (provider) and model across all local sessions, using official prices for every source by default, with optional per-source overrides that can be reverted at any time. Uses only the conversation.chat.turnTail and settings.section slots; it never injects anything below the composer, never calls a model, and makes no external network requests (the stats page only calls a local same-origin plugin endpoint). Amounts are estimates, not bills."
   }
 }
