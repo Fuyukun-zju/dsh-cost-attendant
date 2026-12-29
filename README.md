@@ -1,5 +1,7 @@
 # dsh-cost-attendant
 
+> 兼容性：`engines.dsh` 支持 DSH 0.2.2-rc.5（0.2.x）与 DSH 0.4.0-rc.1（0.4.x）。0.4 起桌面/Web 客户端运行 React 19、`connection` 服务不再提供 `requestRejection()`（改为 `webServer` 路由默认鉴权并把已认证的 `peer` 作为处理函数第三个参数传入），本插件同时保留旧版 `requestRejection()` 检查和 0.4 的 `peer`/`admit()` 兼容路径；Client 侧仅使用当前版本仍然保留的 `slots`、`configForms`、`sessions`、`settings.section`、`conversation.chat.turnTail` 接口，不依赖任何 React 18 专用 API。
+
 DeepSeek Harness 0.2.2-rc.5 的「每轮花费」插件。
 
 ## 安装
